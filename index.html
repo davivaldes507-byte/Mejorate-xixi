@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mejórate pronto, te amo mucho ❤️‍🩹</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(ellipse at center, #140b24 0%, #06030d 70%, #000000 100%);
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #ffffff;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      pointer-events: none;
+    }
+
+    /* Contenedor del corazón con lazo/venda */
+    .heart-wrapper {
+      position: relative;
+      width: 210px;
+      height: 210px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: latido 1.7s ease-in-out infinite;
+      filter: drop-shadow(0 0 28px rgba(255, 59, 92, 0.85))
+              drop-shadow(0 0 60px rgba(255, 100, 130, 0.45));
+      margin-bottom: 18px;
+    }
+
+    .heart-svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    @keyframes latido {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.1); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.07); }
+      70% { transform: scale(1); }
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #fff;
+      text-shadow: 0 0 15px rgba(255, 120, 150, 0.9), 0 0 30px rgba(255, 70, 100, 0.5);
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: clamp(1.05rem, 3vw, 1.35rem);
+      color: #f3e6ec;
+      max-width: 480px;
+      line-height: 1.5;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.35);
+      margin-bottom: 22px;
+    }
+
+    .btn-love {
+      pointer-events: auto;
+      background: rgba(255, 59, 92, 0.2);
+      border: 1.5px solid rgba(255, 130, 155, 0.75);
+      color: #fff;
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-size: 1rem;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 0 18px rgba(255, 59, 92, 0.35);
+    }
+
+    .btn-love:hover {
+      background: rgba(255, 59, 92, 0.45);
+      transform: scale(1.05);
+      box-shadow: 0 0 28px rgba(255, 59, 92, 0.65);
+    }
+
+    .toast {
+      margin-top: 14px;
+      font-size: 1rem;
+      color: #ffd1dc;
+      min-height: 24px;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      text-shadow: 0 0 10px rgba(255, 150, 180, 0.7);
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    /* Pequeños destellos que salen al tocar el botón */
+    .floating-heart {
+      position: fixed;
+      z-index: 3;
+      pointer-events: none;
+      font-size: 20px;
+      animation: floatUp 2.2s ease-out forwards;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.7);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-160px) scale(1.3);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="galaxia"></canvas>
+
+  <div class="container">
+    <!-- Corazón rojo con venda/lazo blanco (❤️‍🩹) -->
+    <div class="heart-wrapper" aria-label="Corazón con lazo">
+      <svg class="heart-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="heartGrad" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#ff6b81"/>
+            <stop offset="45%" stop-color="#ff2e55"/>
+            <stop offset="100%" stop-color="#b80f32"/>
+          </radialGradient>
+          <linearGradient id="bandageGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#e8e8e8"/>
+            <stop offset="50%" stop-color="#ffffff"/>
+            <stop offset="100%" stop-color="#dcdcdc"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Forma del corazón -->
+        <path d="M100 176
+                 C96 172, 22 126, 22 72
+                 C22 44, 44 24, 70 24
+                 C84 24, 94 31, 100 41
+                 C106 31, 116 24, 130 24
+                 C156 24, 178 44, 178 72
+                 C178 126, 104 172, 100 176 Z"
+              fill="url(#heartGrad)"/>
+
+        <!-- Brillo suave en el corazón -->
+        <ellipse cx="64" cy="58" rx="14" ry="8" transform="rotate(-30 64 58)" fill="rgba(255,255,255,0.32)"/>
+
+        <!-- Lazo / Venda blanca cruzando el corazón -->
+        <g transform="rotate(-18 100 102)">
+          <!-- Sombra sutil debajo de la venda -->
+          <rect x="20" y="92" width="160" height="26" rx="13" fill="rgba(80,0,15,0.28)"/>
+          <!-- Venda principal -->
+          <rect x="20" y="88" width="160" height="26" rx="13" fill="url(#bandageGrad)"/>
+          <!-- Parte central acolchada de la venda -->
+          <rect x="76" y="88" width="48" height="26" rx="4" fill="#f5f5f5" stroke="#dedede" stroke-width="1"/>
+          <!-- Puntitos de la venda -->
+          <circle cx="42" cy="96" r="1.8" fill="#c9c9c9"/>
+          <circle cx="42" cy="106" r="1.8" fill="#c9c9c9"/>
+          <circle cx="54" cy="101" r="1.8" fill="#c9c9c9"/>
+          <circle cx="64" cy="96" r="1.8" fill="#c9c9c9"/>
+          <circle cx="64" cy="106" r="1.8" fill="#c9c9c9"/>
+
+          <circle cx="136" cy="96" r="1.8" fill="#c9c9c9"/>
+          <circle cx="136" cy="106" r="1.8" fill="#c9c9c9"/>
+          <circle cx="146" cy="101" r="1.8" fill="#c9c9c9"/>
+          <circle cx="158" cy="96" r="1.8" fill="#c9c9c9"/>
+          <circle cx="158" cy="106" r="1.8" fill="#c9c9c9"/>
+        </g>
+
+        <!-- Segunda tirita de lazo cruzada (efecto abrazado) -->
+        <g transform="rotate(18 100 102)">
+          <rect x="30" y="90" width="140" height="20" rx="10" fill="rgba(255,255,255,0.92)"/>
+          <rect x="82" y="90" width="36" height="20" rx="3" fill="#ffffff" stroke="#e2e2e2" stroke-width="1"/>
+        </g>
+      </svg>
+    </div>
+
+    <h1>Que te mejores pronto ❤️‍🩹</h1>
+    <p class="subtitle">
+      Te amo muchísimo. Descansa bien y recuerda que, aunque estemos lejos,
+      mi corazón siempre está contigo cuidándote en cada estrella.
+    </p>
+
+    <button class="btn-love" id="btnAbrazar">Toca para mandarte un abrazo 🤍</button>
+    <div class="toast" id="mensajeExtra"></div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('galaxia');
+    const ctx = canvas.getContext('2d');
+
+    let width, height, cx, cy;
+    const estrellas = [];
+    const totalEstrellas = 380;
+
+    function ajustarTamaño() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      cx = width / 2;
+      cy = height / 2;
+    }
+
+    function crearGalaxia() {
+      estrellas.length = 0;
+      const maxRadio = Math.hypot(width, height) * 0.65;
+
+      for (let i = 0; i < totalEstrellas; i++) {
+        // Distribución tipo galaxia espiral + puntitos blancos por toda la pantalla
+        const enEspiral = i < totalEstrellas * 0.65;
+        const radio = enEspiral
+          ? Math.pow(Math.random(), 0.85) * maxRadio
+          : Math.random() * maxRadio;
+
+        const brazo = i % 4;
+        const angulo = enEspiral
+          ? (brazo * (Math.PI / 2)) + (radio * 0.008) + (Math.random() - 0.5) * 0.7
+          : Math.random() * Math.PI * 2;
+
+        estrellas.push({
+          radio: radio,
+          angulo: angulo,
+          velocidad: 0.0004 + (Math.random() * 0.0008),
+          tamaño: Math.random() * 2.1 + 0.5,
+          brillo: Math.random(),
+          velBrillo: 0.008 + Math.random() * 0.018,
+          direccion: Math.random() > 0.5 ? 1 : -1
+        });
+      }
+    }
+
+    function dibujar() {
+      ctx.clearRect(0, 0, width, height);
+
+      for (let e of estrellas) {
+        e.angulo += e.velocidad;
+        e.brillo += e.velBrillo * e.direccion;
+
+        if (e.brillo >= 1) {
+          e.brillo = 1;
+          e.direccion = -1;
+        } else if (e.brillo <= 0.2) {
+          e.brillo = 0.2;
+          e.direccion = 1;
+        }
+
+        const x = cx + Math.cos(e.angulo) * e.radio;
+        const y = cy + Math.sin(e.angulo) * e.radio * 0.78; // ligero efecto elíptico de galaxia
+
+        ctx.beginPath();
+        ctx.arc(x, y, e.tamaño, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${e.brillo})`;
+        ctx.fill();
+      }
+
+      requestAnimationFrame(dibujar);
+    }
+
+    window.addEventListener('resize', () => {
+      ajustarTamaño();
+      crearGalaxia();
+    });
+
+    ajustarTamaño();
+    crearGalaxia();
+    dibujar();
+
+    // Interacción del botón con mensajitos y corazones flotantes
+    const btn = document.getElementById('btnAbrazar');
+    const toast = document.getElementById('mensajeExtra');
+    const frases = [
+      "Eres lo más bonito que tengo, cuídate mucho 🥺❤️‍🩹",
+      "Te mando mil besos y un abrazo bien apretado 🤍",
+      "Pronto vas a estar mejor, te amo demasiado ✨",
+      "Aquí estoy siempre para ti, mi vida ❤️"
+    ];
+    let indice = 0;
+
+    btn.addEventListener('click', (e) => {
+      toast.textContent = frases[indice % frases.length];
+      toast.classList.add('show');
+      indice++;
+
+      for (let i = 0; i < 6; i++) {
+        const corazon = document.createElement('div');
+        corazon.className = 'floating-heart';
+        corazon.textContent = i % 2 === 0 ? '❤️‍🩹' : '🤍';
+        corazon.style.left = (e.clientX + (Math.random() - 0.5) * 120) + 'px';
+        corazon.style.top = (e.clientY - 10) + 'px';
+        document.body.appendChild(corazon);
+        setTimeout(() => corazon.remove(), 2200);
+      }
+    });
+  </script>
+</body>
+</html>
